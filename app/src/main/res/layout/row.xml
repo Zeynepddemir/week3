@@ -13,14 +13,13 @@
         android:ems="10"
         android:hint="message"
         android:inputType="text"
-       />
+        />
 
     <TextView
         android:id="@+id/txtLocation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TextView"
-        android:textSize="20sp"/>
+        android:text="Select a Location" android:textSize="16sp"/>
 
     <ImageView
         android:id="@+id/imageView3"

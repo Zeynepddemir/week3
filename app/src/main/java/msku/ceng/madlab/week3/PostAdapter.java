@@ -1,8 +1,7 @@
 package msku.ceng.madlab.week3;
 
 import android.app.Activity;
-import  android.icu.text.Transliterator;
-import android.graphics.drawable.AdaptiveIconDrawable;
+import android.content.Context;
 import android.view.View;
 import android.view.LayoutInflater;
 
@@ -15,22 +14,24 @@ import android.widget.TextView;
 import java.util.List;
 
 public class PostAdapter extends BaseAdapter {
-    List<Post> postList;
-    LayoutInflater inflater;
+    List<Post> posts;
+    private LayoutInflater inflater;
 
-    public PostAdapter(Activity activity, List<Post> postList) {
-        inflater = activity.getLayoutInflater();
-        this.postList = postList;
+    public PostAdapter(Activity activity, List<Post> posts) {
+        inflater = (LayoutInflater) activity.getSystemService(
+                Context.LAYOUT_INFLATER_SERVICE
+        );
+        this.posts = posts;
     }
 
     @Override
     public int getCount() {
-        return postList.size();
+        return posts.size();
     }
 
     @Override
     public Object getItem(int position) {
-        return postList.get(position);
+        return posts.get(position);
     }
 
     @Override
@@ -39,22 +40,22 @@ public class PostAdapter extends BaseAdapter {
     }
 
     @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
+    public View getView(int position, View view, ViewGroup viewGroup) {
         View rowView;
 
         rowView = inflater.inflate(R.layout.row,null);
-        EditText txtMessage = rowView.findViewById(R.id.txtMessage);
-        TextView txtLocation = rowView.findViewById(R.id.txtLocation);
-        ImageView imgView = rowView.findViewById(R.id.imgProfilePic);
-        Post post = postList.get(position);
+        EditText txtMessage =(EditText) rowView.findViewById(R.id.txtMessage);
+        TextView txtLocation = (TextView) rowView.findViewById(R.id.txtLocation);
+        ImageView imageView = (ImageView) rowView.findViewById(R.id.imageView3);
+
+        Post post = posts.get(position);
         txtMessage.setText(post.getMessage());
-        imgView.setImageBitmap(post.getImage());
+        imageView.setImageBitmap(post.getImage());
+
+
         if(post.getLocation() != null){
             txtLocation.setText(post.getLocation().getLatitude() + " " + post.getLocation().getLongitude() );
         }
-
-
-
 
         return rowView;
     }
